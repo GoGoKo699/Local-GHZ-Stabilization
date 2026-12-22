@@ -8,7 +8,7 @@ Both constructions use an even number $`N\geq4`$ of qubits with fixed local Hami
 
 What changes when the target has positive amplitude at **every** wall position? Take even $`n\ge4`$, stationary GHZ infidelity $`0\lt\epsilon\le1/8`$, and amplitudes $`(1,a,\ldots,a,1)`$ with $`a^2=2\epsilon/[(n-1)(1-\epsilon)]`$. [GHZ Ground-State Gap](https://github.com/GoGoKo699/GHZ-Ground-State-Gap) computes the full spectrum of a chain with this unique ground state. Its inverse absolute gap has order $`n^2/\epsilon`$.
 
-For [that fixed Hamiltonian](science/boundary-mixing.md), optimize over time-independent adjacent-pair jumps annihilating the target, with squared operator norms summing to at most six per bond and no auxiliaries. For half trace distance $`0\lt\delta\le1/4`$ the optimal worst-input time is
+For [that fixed Hamiltonian](science/boundary-mixing.md), optimize over time-independent adjacent-pair jumps annihilating the target, with squared operator norms summing to at most six per bond and no auxiliaries. Write trace distance as half the trace norm of the difference. At tolerance $`0\lt\delta\le1/4`$, the optimal worst-input time is
 
 ```math
 \boxed{\displaystyle

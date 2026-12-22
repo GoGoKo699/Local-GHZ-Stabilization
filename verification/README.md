@@ -116,7 +116,7 @@ it is not the analytical worst-input mixing bound.
 
 In the recorded run, the largest structural residual among the dark-state
 and clock-intertwining checks was below $`4\times10^{-17}`$. All three full
-$`N=4`$ sample inputs reached half trace distance below $`2.74\times10^{-4}`$
+$`N=4`$ sample inputs reached trace distance below $`2.74\times10^{-4}`$
 at the final sampled time. These are finite examples. The sampled trajectories
 alone do not certify convergence for every input, and a finite spectral gap
 alone does not establish the stated arbitrary-size mixing theorem.

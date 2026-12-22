@@ -123,7 +123,7 @@ The single educational anchor is Ángel Rivas and Susana F. Huelga, *Open Quantu
 
 **Conceptual connection.** The explicit target is the starting point for the proof; unwanted invariant states and slowly decaying modes must also be controlled.
 
-**Sources.** [RH §5.4, Definition 5.3, Eq. (63), and Theorem 5.4][RH]; [scientific overview: proof structure](../science/README.md#proof-structure).
+**Sources.** [RH §5.4, Definition 5.3, Eq. (63), and Theorem 5.4][RH]; [scientific overview: proof structure](../science/README.md#proof-structure-for-alternating-support).
 
 ### M09
 
