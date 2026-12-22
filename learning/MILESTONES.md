@@ -1,10 +1,10 @@
 # Thirty milestones for local GHZ stabilization
 
-This map follows the complete scientific argument: local controls create a coherent domain-wall path, dissipation selects a state close to GHZ, and two complementary convergence estimates establish preparation from every initial state. The stable identifiers are **M01–M30**.
+Local controls create a coherent domain-wall path. Which jumps can use it depends on which wall positions appear in the target. An alternating pattern permits loss along the chain. A ground state with nonzero amplitude at every position leaves only the end bonds available for loss on the path.
 
-There are **12 background/preliminary milestones** and **18 narrative/innovation milestones**. The background moves from individual states and operators to channels, stability, error measures, and the complete preparation task. The narrative has more milestones because stationarity is only the first part of the result: removal of unwanted configurations, convergence within the path, their combination, and physical error accounting each require a distinct connection. Its final milestones integrate the theorem, evidence, resources, and scope.
+There are **12 background/preliminary milestones** and **18 narrative/innovation milestones**. The background moves from individual states and operators to channels, stability, error measures, and the complete preparation task. The longer narrative first develops the alternating construction, including its proof for every input and the cost of control errors. The last three milestones use that framework to explain a sharp mixing bound for a second target, then compare what each guarantee establishes.
 
-The single educational anchor is Ángel Rivas and Susana F. Huelga, *Open Quantum Systems: An Introduction*, [arXiv:1104.5242v2, 9 February 2012][RH]. Every **RH section number refers to that author version**. The [source bridge](RIVAS_HUELGA_BRIDGE.md) translates notation and supplies the connections to this project. Anchor pointers identify supporting tools; the linked scientific pages supply the construction and its proofs. This map organizes the understanding targets without reproducing every calculation.
+The single educational anchor is Ángel Rivas and Susana F. Huelga, *Open Quantum Systems: An Introduction*, [arXiv:1104.5242v2, 9 February 2012][RH]. Every **RH section number refers to that author version**. The [source bridge](RIVAS_HUELGA_BRIDGE.md) translates notation and supplies the connections to this project. Anchor pointers identify supporting tools. The linked scientific pages supply the constructions and proofs. This map organizes the understanding targets without reproducing every calculation.
 
 | Phase | Route | Integrating question |
 |---|---|---|
@@ -149,9 +149,9 @@ The single educational anchor is Ángel Rivas and Susana F. Huelga, *Open Quantu
 
 **Dependencies and story role.** [M05](#m05), [M07](#m07), [M08](#m08). Establish the quantitative standard that the path proof must meet.
 
-**Conceptual connection.** Singular values and a Lyapunov matrix will control actual survival norms, avoiding an inference of the claimed mixing time from a spectral gap alone.
+**Conceptual connection.** Singular values and a Lyapunov matrix control survival norms in the alternating construction. The prescribed ground state requires a bound for the damped path at all real frequencies.
 
-**Sources.** [RH §§2.1–2.2 and 5.4, including its Jordan-block discussion][RH]; [convergence: no-jump survival](../science/convergence.md#no-jump-survival-on-the-orthogonal-complement-of-the-dark-state).
+**Sources.** [RH §§2.1–2.2 and 5.4][RH] · [No-jump survival](../science/convergence.md#no-jump-survival-on-the-orthogonal-complement-of-the-dark-state) · [Frequency bound](../science/boundary-contraction.md#a-uniform-frequency-bound)
 
 ### M11
 
@@ -163,7 +163,7 @@ The single educational anchor is Ángel Rivas and Susana F. Huelga, *Open Quantu
 
 **Dependencies and story role.** [M03](#m03), [M04](#m04), [M05](#m05). Connect the channel description to the probability estimates used later.
 
-**Conceptual connection.** A lower bound on the occurrence of a jump can imply progress toward a dark state without selecting a successful trajectory.
+**Conceptual connection.** A lower bound on jump probability can show progress toward the dark state. Conversely, the positive no-jump term can certify that an excitation survives too long for rapid mixing.
 
 **Sources.** [RH §5.2, Eqs. (49)–(50)][RH]; [convergence: no-jump survival](../science/convergence.md#no-jump-survival-on-the-orthogonal-complement-of-the-dark-state) and [gain of dark-state population](../science/convergence.md#gain-of-dark-state-population).
 
@@ -173,13 +173,13 @@ The single educational anchor is Ángel Rivas and Susana F. Huelga, *Open Quantu
 
 **Central question.** Which simultaneous requirements define the result to be understood?
 
-**Understanding target.** State the task for even $`N\ge4`$, $`0<\epsilon\le1/8`$, and every initial density operator. Combine a specified GHZ phase, pair-local static controls, a unique pure approximate target, polynomial convergence, and the assumption of engineered Markovian reservoirs.
+**Understanding target.** State the task for even $`N\ge4`$, $`0\lt\epsilon\le1/8`$, and every initial density operator. Combine a specified GHZ phase, pair-local static controls, a unique pure approximate target, polynomial convergence, and the assumption of engineered Markovian reservoirs.
 
 **Dependencies and story role.** [M02](#m02), [M05](#m05), [M07](#m07)–[M11](#m11). Integrate the background into a complete scientific specification.
 
-**Conceptual connection.** Removing a retained controller does not remove the environment or control apparatus; a valid ideal generator and its microscopic realization are different levels of description.
+**Conceptual connection.** The alternating model asks for a sufficient preparation time. For the prescribed ground state the Hamiltonian is fixed, and the question is how quickly any permitted set of jumps can prepare it. Both models assume an effective Markovian generator.
 
-**Sources.** [RH §§5.2–5.4 and 6.2.3, 6.2.6][RH]; [convergence: theorem](../science/convergence.md#theorem-and-preparation-guarantee); [resources: locality and strength accounting](../science/resources.md#locality-and-strength-accounting).
+**Sources.** [RH §§5.2–5.4, 6.2.3 and 6.2.6][RH] · [Alternating model](../science/convergence.md#theorem-and-preparation-guarantee) · [Strength accounting](../science/resources.md#locality-and-strength-accounting) · [Fixed-Hamiltonian optimization](../science/boundary-mixing.md#theorem)
 
 ## Phase II: Narrative and innovation
 
@@ -381,58 +381,58 @@ The single educational anchor is Ángel Rivas and Susana F. Huelga, *Open Quantu
 
 ### M27
 
-**Uniform mixing controls perturbations**
+**From mixing to calibration errors**
 
-**Central question.** What survives when the implemented generator differs slightly from the designed one?
+**Central question.** Which local error bounds ensure stability of the alternating construction?
 
-**Understanding target.** Explain how the ideal mixing time at accuracy $`1/8`$ gives a contraction factor $`1/4`$ on Hermitian trace-zero operators. Use the full-system perturbation norm $`\nu`$ and Duhamel comparison to distinguish the stationary-state error bound from the stronger condition $`1/4+\nu T<1`$ ensuring unique perturbed convergence.
+**Understanding target.** Explain why ideal mixing to accuracy $`1/8`$ in time $`T`$ gives contraction by $`1/4`$ on Hermitian trace-zero operators. Use the full-system perturbation norm $`\nu`$ to distinguish the stationary-state error estimate from the stronger condition $`1/4+\nu T\lt1`$ for unique perturbed convergence.
 
-**Dependencies and story role.** [M03](#m03), [M07](#m07), [M10](#m10), [M25](#m25). Extend the ideal theorem to a controlled implementation error without assuming the perturbed target remains pure.
+**Dependencies and story role.** [M02](#m02), [M03](#m03), [M10](#m10), [M25](#m25), [M26](#m26). Connect the ideal theorem to errors in the physical controls.
 
-**Conceptual connection.** A uniform channel bound supplies quantitative stability information that a gap value alone would not supply here.
+**Conceptual connection.** The errors accumulate over $`O(N)`$ terms. Bounding each embedded error, including the spectator qubits, gives a sufficient coefficient precision of order $`\epsilon^{5/2}/N^3`$ under the stated convention. This tolerance shrinks with size.
 
-**Sources.** [RH §§2.1–2.3 and 4.3][RH]; [resources: uniform perturbation guarantee](../science/resources.md#a-uniform-perturbation-guarantee).
+**Sources.** [RH §§2.1–2.3 and 4.2–4.3][RH] · [Uniform perturbation bound](../science/resources.md#a-uniform-perturbation-guarantee) · [Coefficient errors](../science/resources.md#from-coefficient-errors-to-generator-errors)
 
 ### M28
 
-**Local calibration errors accumulate with system size**
+**A ground state that forces loss to the ends**
 
-**Central question.** Which local error assumptions actually imply the full-system perturbation bound?
+**Central question.** Why does populating every wall position limit all adjacent-pair jumps that annihilate the target?
 
-**Understanding target.** Distinguish norms of embedded local errors from a bare local induced norm that need not remain unchanged with spectator systems. Explain the coefficient estimates, accumulation over $`O(N)`$ terms, and sufficient precision scale $`O(\epsilon^{5/2}/N^3)`$ for the stated convention.
+**Understanding target.** For the second Hamiltonian let $`n`$ be the even chain length. Derive the interior rank of three and endpoint ranks of two from the amplitudes $`(1,a,\ldots,a,1)`$. Explain how the energy equation of the first excitation limits the only two detectable amplitudes on the path. Use the positive no-jump contribution to see why even recycling outside the path cannot evade the time bound.
 
-**Dependencies and story role.** [M02](#m02), [M03](#m03), [M26](#m26), [M27](#m27). Translate abstract stability into the construction's calibration requirements.
+**Dependencies and story role.** [M02](#m02), [M09](#m09), [M11](#m11), [M14](#m14), [M15](#m15). Change the amplitudes and ask which of the old loss channels survive.
 
-**Conceptual connection.** A sufficient tolerance that shrinks with size and target error establishes controlled finite-instance approximation, without establishing a nonzero noise threshold as the chain grows.
+**Conceptual connection.** An initial jump rate alone says little about later times. The no-jump overlap proves a fixed-accuracy lower bound, and a slow eigenmode explains why the time also grows with the logarithm of inverse accuracy.
 
-**Sources.** [RH §§2.1 and 4.2–4.3][RH]; [resources: coefficient errors](../science/resources.md#from-coefficient-errors-to-generator-errors) and [scope](../science/resources.md#scope-of-the-construction).
+**Sources.** [RH §5.2, Eqs. (46) and (49)–(50)][RH] · [Local supports](../science/boundary-mixing.md#local-supports) · [Time bound](../science/boundary-mixing.md#from-a-small-rate-to-a-long-time) · [Slow mode](../science/boundary-mixing.md#a-slow-mode-at-every-accuracy)
 
 ### M29
 
-**Evidence for the complete argument**
+**Two resets suffice for every input**
 
-**Central question.** How do analytical proofs and finite numerical checks support different parts of the same claim?
+**Central question.** How do boundary jumps control a superposition spread across the entire chain?
 
-**Understanding target.** Connect the independent full-space and path implementations to checks of support, phases, stationary identities, drift inequalities, and contraction. Distinguish matrix inequalities at checked sizes from sampled trajectories, numerical nullity, and the proof for arbitrary even size.
+**Understanding target.** Follow the endpoint constraints through the interior recurrence and explain how a bound at every real frequency limits no-jump survival over a finite interval. Each reset returns a known fraction of population to the target. Combine this with the geometrically weighted reverse-wall estimate and trace-distance contraction.
 
-**Dependencies and story role.** [M10](#m10), [M18](#m18), [M21](#m21), [M24](#m24), [M25](#m25). Audit the assembled result through its distinct kinds of evidence.
+**Dependencies and story role.** [M10](#m10), [M18](#m18), [M22](#m22)–[M25](#m25), [M28](#m28). Adapt the two stages of the convergence proof to the new target and attain the lower-bound scale.
 
-**Conceptual connection.** Reproducible small instances can expose a wrong boundary sign or normalization, while the symbolic inequalities carry the uniform theorem.
+**Conceptual connection.** The [six-qubit example](RIVAS_HUELGA_BRIDGE.md#six-qubits-and-two-endpoint-resets) distinguishes total jump rate, initial excitation loss and target gain. The full proof controls all initial states as the chain grows.
 
-**Sources.** [RH §5.4][RH] provides the spectral background; [verification: what is checked](../verification/README.md#what-is-checked), [parameters and limits](../verification/README.md#parameters-and-limits), and [scientific proof structure](../science/README.md#proof-structure) define the evidence scope.
+**Sources.** [RH §4.3, Theorem 4.4, and §5.2][RH] · [Frequency estimate](../science/boundary-contraction.md#a-uniform-frequency-bound) · [Recycling](../science/boundary-contraction.md#population-gained-from-recycling) · [Global attraction](../science/boundary-contraction.md#global-attraction)
 
 ### M30
 
-**The mechanism, contribution, and limits as one account**
+**Two preparation guarantees and their scope**
 
-**Central question.** What can this construction establish as a whole, and which stronger conclusions remain outside it?
+**Central question.** When can the inverse energy gap underestimate the best achievable preparation time?
 
-**Understanding target.** Explain how pair-term interference, an endpoint-weighted dark state, full-space cleanup, and jump-assisted capture combine into unconditional preparation. Relate that combination to the inherited unary cleanup and Hamiltonian-assisted framework. Preserve the even-chain, positive-error, reservoir, strength-budget, and size-dependent perturbation assumptions.
+**Understanding target.** Contrast the sufficient bound for the alternating model with the optimal worst-input time of order $`(n^3/\epsilon)\log(1/\delta)`$ for the prescribed ground state at $`0\lt\delta\le1/4`$. The latter fixes the Hamiltonian, admits only time-independent adjacent-pair jumps annihilating the target and limits their squared norms to six in total per bond. Both use physical qubits without auxiliary sites.
 
-**Dependencies and story role.** [M12](#m12), [M16](#m16), [M25](#m25), [M26](#m26), [M28](#m28), [M29](#m29). Integrate the narrative from its elementary controls to its global scientific meaning.
+**Dependencies and story role.** [M07](#m07), [M12](#m12), [M25](#m25)–[M29](#m29). Integrate the proof, resource conventions and finite checks for both targets.
 
-**Conceptual connection.** The result is a controlled family of pure approximate GHZ steady states with a polynomial worst-input guarantee. Optimal rates, odd-chain extensions, fixed-noise protection, and microscopic reservoir synthesis require additional results.
+**Conceptual connection.** At fixed accuracy the second model costs a factor of order $`n`$ over the inverse Hamiltonian gap. Explain how the optimal dissipative gap differs from that energy gap, why the convergence estimate still needs its own proof, and which restrictions prevent extending the optimum to all GHZ preparation schemes.
 
-**Sources.** [RH §§5.4 and 6.2.3, 6.2.6][RH]; [scientific overview](../science/README.md); [resources: scope](../science/resources.md#scope-of-the-construction); [related work](../references/related-work.md).
+**Sources.** [RH §§5.2 and 5.4][RH] · [Scientific overview](../science/README.md) · [Dissipative gap](../science/boundary-mixing.md#the-dissipative-gap) · [Finite checks](../verification/README.md) · [Related work](../references/related-work.md)
 
 [RH]: https://arxiv.org/html/1104.5242v2

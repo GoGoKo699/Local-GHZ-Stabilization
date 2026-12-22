@@ -2,9 +2,25 @@
 
 **Autonomous approximate GHZ preparation on a chain of physical qubits using nearest-neighbor two-body dynamics.**
 
-The system consists of an even number $`N\geq4`$ of qubits with fixed local Hamiltonian terms and engineered dissipative jumps. From every initial density operator, the evolution converges to a unique pure state with tunable GHZ-plus fidelity. Intermediate domain-wall configurations of the data qubits provide the coherent preparation path, so the model requires no retained clock register or additional on-site level.
+Both constructions use an even number $`N\geq4`$ of qubits with fixed local Hamiltonian terms and engineered dissipative jumps. From every initial density operator, the evolution converges to a unique pure state with tunable GHZ-plus fidelity. Intermediate domain-wall configurations of the data qubits provide the coherent preparation path, so the model requires no retained clock register or additional on-site level.
 
-## Principal result
+## Optimal mixing for a prescribed ground state
+
+What changes when the target has positive amplitude at **every** wall position? Take even $`n\ge4`$, stationary GHZ infidelity $`0\lt\epsilon\le1/8`$, and amplitudes $`(1,a,\ldots,a,1)`$ with $`a^2=2\epsilon/[(n-1)(1-\epsilon)]`$. [GHZ Ground-State Gap](https://github.com/GoGoKo699/GHZ-Ground-State-Gap) computes the full spectrum of a chain with this unique ground state. Its inverse absolute gap has order $`n^2/\epsilon`$.
+
+For [that fixed Hamiltonian](science/boundary-mixing.md), optimize over time-independent adjacent-pair jumps annihilating the target, with squared operator norms summing to at most six per bond and no auxiliaries. For half trace distance $`0\lt\delta\le1/4`$ the optimal worst-input time is
+
+```math
+\boxed{\displaystyle
+\inf_{\{L_\ell\}}t_{\mathrm{mix}}(\delta)=
+\Theta\!\left(\frac{n^3}{\epsilon}\log\frac1\delta\right).}
+```
+
+At fixed accuracy this costs a factor of $`n`$ over the inverse gap. The [local supports](science/boundary-mixing.md#local-supports) force all interior jumps to vanish on the path. Only the two ends can detect the first excitation. [Two endpoint resets and cleanup](science/boundary-contraction.md) attain the bound. The [six-qubit example](science/boundary-mixing.md#six-qubits) distinguishes the Hamiltonian gap, jump rate and dissipative gap.
+
+## Preparation with alternating amplitudes
+
+The original construction uses a different Hamiltonian. Its target has zero amplitude at each odd position, so the reservoir can act on every odd bond. The following time is a sufficient bound for that choice.
 
 Let $`N=2m`$ and choose $`0<\epsilon\leq1/8`$. The explicit stationary state has fidelity
 
@@ -31,8 +47,9 @@ Here trace distance means one half of the trace norm. At that time the GHZ fidel
 
 | Goal | Route |
 |---|---|
-| Understand the mechanism | [Scientific overview](science/README.md) and [explicit model](science/model.md) |
-| Check the proof | [Full-space cleanup](science/cleanup.md), then [path convergence](science/convergence.md) |
+| Compare the two targets | [Lower bound for every dark pair jump](science/boundary-mixing.md) and [matching construction](science/boundary-contraction.md) |
+| Understand the alternating model | [Scientific overview](science/README.md) and [explicit model](science/model.md) |
+| Check the alternating construction | [Full-space cleanup](science/cleanup.md), then [path convergence](science/convergence.md) |
 | Assess physical assumptions | [Accuracy, resources and perturbations](science/resources.md) |
 | Compare prior constructions | [Related work](references/related-work.md) and [bibliography](references/references.bib) |
 | Reproduce finite-size checks | [Verification instructions](verification/README.md) |
@@ -45,7 +62,7 @@ Use the [source-to-project bridge](learning/RIVAS_HUELGA_BRIDGE.md) to connect d
 
 ## Scope
 
-The theorem concerns even chains and a specified Markovian generator whose controls act on at most two neighboring qubits. Preparation is unconditional and time independent. The reservoir model is assumed; a microscopic implementation must supply the corresponding dissipation and coherent controls. The polynomial mixing estimate is conservative. The perturbation guarantee requires errors that decrease with system size and does not establish protection at a fixed nonzero local noise rate.
+The theorem concerns even chains and a specified Markovian generator whose controls act on at most two neighboring qubits. Preparation is unconditional and time independent. The reservoir model is assumed; a microscopic implementation must supply the corresponding dissipation and coherent controls. The alternating construction has a conservative mixing estimate. The optimality theorem concerns only the prescribed ground state with the specified generator constraints. The perturbation guarantee requires errors that decrease with system size and does not establish protection at a fixed nonzero local noise rate.
 
 ## Purpose and contact
 

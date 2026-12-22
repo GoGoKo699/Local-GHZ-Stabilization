@@ -1,8 +1,8 @@
 # From open-system dynamics to local GHZ stabilization
 
-An open chain of qubits is driven continuously by a fixed Hamiltonian and fixed dissipative channels. The goal is a coherent superposition of all zeros and all ones, reached from any initial density operator. The construction prepares a pure stationary state close to this GHZ state and gives an explicit time for reaching it.
+An open chain of qubits is driven continuously by a fixed Hamiltonian and fixed dissipative channels. The goal is a coherent superposition of all zeros and all ones, reached from any initial density operator. Two choices of the target amplitudes give different ways to prepare a pure stationary state close to GHZ.
 
-Rivas and Huelga provide the open-system framework for expressing this task. The project supplies the particular two-body generator, the dark-state interference, and the quantitative argument for global attraction. This bridge connects those ingredients through a complete four-qubit instance. The [30-milestone map](MILESTONES.md) organizes the wider conceptual route; the [scientific account](../science/README.md) contains the authoritative proofs.
+Rivas and Huelga provide the open-system framework for expressing this task. A four-qubit example shows how an alternating pattern allows loss throughout the chain. A [six-qubit example](#six-qubits-and-two-endpoint-resets) shows why a ground state with nonzero amplitudes at every wall position forces loss to the ends. The [30-milestone map](MILESTONES.md) organizes the conceptual route. The [scientific account](../science/README.md) contains the complete proofs.
 
 ## Selected source and reading route
 
@@ -21,7 +21,7 @@ The first five entries supply the main mathematical background. The final entry 
 
 ## Translate the notation
 
-The source's master equation separates rates $`\gamma_k`$ from operators $`V_k`$. This project absorbs their square roots into its jump operators. The translation is
+We first use the alternating model, with chain length $`N`$ and endpoint parameter $`\alpha`$. The source's master equation separates rates $`\gamma_k`$ from operators $`V_k`$. This project absorbs their square roots into its jump operators. The translation is
 
 ```math
 L_k=\sqrt{\gamma_k}\,V_k,
@@ -87,7 +87,7 @@ Z_\alpha&=2+(m-1)\alpha^2,\\
 \end{aligned}
 ```
 
-For a requested stationary GHZ infidelity $`0<\epsilon\le1/8`$, the parameters are
+For a requested stationary GHZ infidelity $`0\lt\epsilon\le1/8`$, the parameters are
 
 ```math
 \alpha^2=\frac{2\epsilon}{(m-1)(1-\epsilon)},
@@ -228,7 +228,7 @@ Combining cleanup with this path estimate gives the explicit sufficient time
 T_4(\delta)
 &=\frac32\log\left(\frac{24}{\delta^2}\right)\\
 &\quad+16\left\lceil36\log\left(\frac2\delta\right)\right\rceil,
-\qquad 0<\delta<1.
+\qquad 0\lt\delta\lt1.
 \end{aligned}
 ```
 
@@ -262,7 +262,7 @@ Because this is an operator inequality, its expectation bound applies to coheren
 
 **Projection and contractivity join the two estimates.** If the population outside $`\mathcal M`$ is $`q`$, a normalized comparison state supported on $`\mathcal M`$ lies at trace distance at most $`\sqrt q`$. The proof follows from projecting a purification and then tracing out its purifying system. Both states subsequently evolve under the same channel, so their distance cannot increase. Applying the path bound to the comparison state completes the [uniform full-space theorem](../science/convergence.md#return-to-the-full-hilbert-space).
 
-Together these steps give, for every even $`N\ge4`$, $`0<\epsilon\le1/8`$, and $`0<\delta<1`$,
+Together these steps give, for every even $`N\ge4`$, $`0\lt\epsilon\le1/8`$, and $`0\lt\delta\lt1`$,
 
 ```math
 \begin{aligned}
@@ -293,7 +293,7 @@ The error parameters answer different questions. Reducing $`\epsilon`$ changes t
 
 The physical system contains exactly $`N`$ output qubits. It uses a number of local control and dissipative terms proportional to $`N`$, with bounded strength per term. Engineered reservoirs remain part of the model. The microscopic chapters of the anchor explain the context for deriving Markovian equations; this project assumes the specified effective generator and does not provide a microscopic reservoir implementation.
 
-An overall physical rate $`g>0`$ scales $`H`$ to $`gH`$ and every jump $`L`$ to $`\sqrt g\,L`$. It changes the preparation time to $`T_\epsilon(\delta)/g`$. Fixing the sum of all local strengths instead of the strength per local term changes the resource convention and can add a factor proportional to $`N`$. [Accuracy and physical resources](../science/resources.md#locality-and-strength-accounting) states the explicit budget.
+An overall physical rate $`g\gt0`$ scales $`H`$ to $`gH`$ and every jump $`L`$ to $`\sqrt g\,L`$. It changes the preparation time to $`T_\epsilon(\delta)/g`$. Fixing the sum of all local strengths instead of the strength per local term changes the resource convention and can add a factor proportional to $`N`$. [Accuracy and physical resources](../science/resources.md#locality-and-strength-accounting) states the explicit budget.
 
 For perturbations, consider another valid time-independent Lindblad generator $`\mathcal L'=\mathcal L+\mathcal E`$. Let $`\nu`$ be the induced trace norm of $`\mathcal E`$ on Hermitian operators of the full chain, and set $`T=T_\epsilon(1/8)`$. The [perturbation argument](../science/resources.md#a-uniform-perturbation-guarantee) gives, for every stationary state $`\rho'`$ of the perturbed generator,
 
@@ -306,7 +306,7 @@ F_{\mathrm{GHZ}}(\rho')\ge1-\epsilon-\frac23\nu T.
 The bound compares a generator error with the time over which it acts. When the condition
 
 ```math
-q'=\frac14+\nu T<1
+q'=\frac14+\nu T\lt1
 ```
 
 holds, the [same analysis](../science/resources.md#a-uniform-perturbation-guarantee) also proves that $`\rho'`$ is unique and attracts every initial state, with
@@ -319,6 +319,39 @@ D(e^{t\mathcal L'}\rho,\rho')
 
 Inverse-polynomial control precision is sufficient for the stated preparation family. A local error bound must remain valid after including the spectator qubits; a bare local induced norm does not automatically provide that guarantee. The [coefficient-error estimates](../science/resources.md#from-coefficient-errors-to-generator-errors) give suitable sufficient assumptions. These statements do not establish a fixed nonzero noise threshold as the chain grows.
 
+## Six qubits and two endpoint resets
+
+Use the same monotone path on the data qubits with a different Hamiltonian and different amplitudes. Write $`n`$ for the even chain length in this model. The [prescribed ground state](../science/boundary-mixing.md#target-and-dynamics) has amplitudes proportional to $`(1,a,\ldots,a,1)`$ in order of wall position, with $`a^2=2\epsilon/[(n-1)(1-\epsilon)]`$. At $`n=6`$, $`a=1/5`$, the squared norm before normalization is $`Z=2+5/25=11/5`$. The squared GHZ overlap is $`2/Z=10/11`$.
+
+### Which transitions remain available?
+
+The odd-bond jump of the alternating model acts on the local pattern 10. Applied to the new target, it would move a nonzero amplitude. The reduced state of each interior pair has rank three. Its support spans the entire legal space generated by 00, 10 and 11. A local jump that annihilates the full target must vanish throughout that support. The [reduced ranks](../science/boundary-mixing.md#local-supports) from left to right are $`(2,3,3,3,2)`$.
+
+The left end has an extra direction available. The 00 and 10 terms there share the same remaining string when the wall is at position zero or one. The combination $`a\langle00|-\langle10|`$ cancels their target amplitudes. Use the two resets
+
+```math
+\begin{aligned}
+J_L&=|00\rangle(a\langle00|-\langle10|),\\
+J_R&=|11\rangle(a\langle11|-\langle10|).
+\end{aligned}
+```
+
+On the path, each reset returns the chain to the corresponding endpoint. Either endpoint gives target probability $`1/Z=5/11`$. With the cleanup $`2|00\rangle\langle01|`$ on every bond, the largest sum of squared operator norms on one bond is $`4+1+a^2=5.04`$. This uses the rate convention of Eq. (46) above.
+
+### Why the first excitation survives
+
+The [full Hamiltonian spectrum](https://github.com/GoGoKo699/GHZ-Ground-State-Gap/blob/2d0f851f39ffe9ab9af2a97c3dd382f47e1983c0/science/ground-path.md) places the first excitation on the path with energy $`\Delta\approx0.01304`$ above the ground state. For its normalized vector $`v`$, the left endpoint equation gives $`a v_0-v_1=\Delta v_0/a`$. The left reset responds only to this small difference. With both ends counted the [six-qubit jump rate](../science/boundary-mixing.md#six-qubits) is about $`0.00415637`$. Multiplying by $`5/11`$ gives an initial target gain of about $`0.00188926`$ per unit time. Some of the reset output still overlaps the excitation, so its population initially falls by about $`0.00212446`$ per unit time.
+
+Those three numbers describe the initial instant. For a time bound, use the no-jump term from Section 5.2, Eqs. (49)–(50). Recycling adds a positive operator to this term. The [lower bound](../science/boundary-mixing.md#from-a-small-rate-to-a-long-time) tracks how long a component orthogonal to the target must survive, even when other admissible jumps recycle into states outside the path. For the displayed resets, the distance to the target at time $`1/\Delta`$ from the first excitation is still about $`0.873`$.
+
+### How the resets reach every input
+
+The [construction proof](../science/boundary-contraction.md#a-uniform-frequency-bound) bounds the response of the damped path at every real frequency. Suppose a unit vector orthogonal to the target almost solved the damped equation at a real frequency. The imaginary part of the equation would imply very little loss at the ends. The endpoint equations and the recurrence along the path would then force every amplitude to be too small for the vector to have unit norm. A Fourier estimate turns that obstruction into a uniform bound on survival without a jump. The fixed target probability of each reset then converts loss into convergence.
+
+In the [full-space estimate](../science/boundary-contraction.md#reverse-walls), a reverse wall carries half as much weight each time it moves one bond to the right. Cleanup reduces this weighted count faster than coherent motion can increase it. Trace-distance contraction from Theorem 4.4 joins cleanup to path convergence. These bounds require no physical projection or measurement.
+
+For the fixed Hamiltonian on even $`n\ge4`$, optimize over time-independent adjacent-pair jumps annihilating the target, with squared operator norms summing to at most six per bond and no auxiliary sites. In the range $`0\lt\epsilon\le1/8`$, $`0\lt\delta\le1/4`$, the [optimal mixing time](../science/boundary-mixing.md#theorem) has order $`(n^3/\epsilon)\log(1/\delta)`$. At fixed accuracy this costs an extra factor of order $`n`$ over the inverse Hamiltonian gap. The alternating model above has a different Hamiltonian and target. Its time estimate remains a sufficient bound.
+
 ## Continue through the scientific account
 
-The [milestone map](MILESTONES.md) connects the prerequisite concepts to the mechanism, the global proof, and the resource boundary. For a direct mathematical route, read [model](../science/model.md), [cleanup](../science/cleanup.md), [convergence](../science/convergence.md), and [resources](../science/resources.md) in that order. The [related-work account](../references/related-work.md) separates the textbook foundation, inherited research ingredients, and the combination established here. [Verification](../verification/README.md) explains which finite instances are checked and how those checks relate to the arbitrary-size analytical proof.
+The [milestone map](MILESTONES.md) connects the prerequisite concepts to the mechanism, the global proof, and the resource boundary. For the alternating target, read [model](../science/model.md), [cleanup](../science/cleanup.md), [convergence](../science/convergence.md), and [resources](../science/resources.md) in that order. For the prescribed ground state, follow [the converse](../science/boundary-mixing.md) and [the matching construction](../science/boundary-contraction.md). The [related-work account](../references/related-work.md) separates the textbook foundation, inherited research ingredients, and the combination established here. [Verification](../verification/README.md) explains which finite instances are checked and how those checks relate to the arbitrary-size analytical proof.
