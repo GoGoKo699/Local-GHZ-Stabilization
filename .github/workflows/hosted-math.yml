@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      CAPTURE_REVISION: '148f95d3ecd5440b8d32c86a6d993e74ac378511'
+      CAPTURE_REVISION: 'd462e5ab1a8c50ce7501bb35e4763ae7cd2dedc1'
       PROOF_PAGE: 'science/boundary-mixing.md'
     steps:
       - name: Check out validation helper source
