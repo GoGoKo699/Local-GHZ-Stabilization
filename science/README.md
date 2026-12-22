@@ -1,10 +1,20 @@
 # Scientific account
 
+Two different pure targets on the same domain-wall path lead to different preparation problems.
+
+## Full support along the path
+
+In the [prescribed ground state](boundary-mixing.md) every wall position has nonzero amplitude. The target's local supports force a reservoir with dark two-site jumps to act on the path only at the boundaries. At fixed accuracy, even the fastest such preparation takes a factor of order $`n`$ longer than the inverse Hamiltonian gap. The [converse](boundary-mixing.md#from-a-small-rate-to-a-long-time) controls the first excitation even when jumps send it outside the path. The [attaining dynamics](boundary-contraction.md) combine a uniform frequency estimate with reset recycling and global cleanup.
+
+[GHZ Ground-State Gap](https://github.com/GoGoKo699/GHZ-Ground-State-Gap/blob/2d0f851f39ffe9ab9af2a97c3dd382f47e1983c0/science/ground-path.md) gives the full many-wall spectrum and optimizes the gap fraction with this data state held fixed. Here the Hamiltonian stays fixed and the jumps vary.
+
+## Alternating support along the path
+
 An open chain of qubits can carry both a target GHZ superposition and the intermediate configurations needed to prepare it. The construction studied here uses a coherent path through monotone domain-wall states, with weak endpoint couplings and loss on alternating intermediate states. Two-qubit cleanup jumps remove configurations outside this path. Every control term is time independent and acts on at most two neighboring qubits.
 
 For every even chain length $`N\geq4`$, the generator has a unique pure stationary state with a specified GHZ infidelity $`\epsilon`$. A direct convergence proof gives a worst-input time polynomial in $`N`$ and $`1/\epsilon`$. This conclusion includes arbitrary initial quantum coherences and uses no retained auxiliary system, feedback or postselection. Engineered Markovian reservoirs remain part of the physical model.
 
-## Reading route
+## Reading route for alternating support
 
 | Page | Question answered |
 |---|---|
@@ -15,7 +25,7 @@ For every even chain length $`N\geq4`$, the generator has a unique pure stationa
 | [Related work](../references/related-work.md) | Which ingredients are inherited, and which combination is established here? |
 | [Numerical verification](../verification/README.md) | How can the finite-size identities and stationary-state checks be reproduced? |
 
-## Proof structure
+## Proof structure for alternating support
 
 The target is annihilated by every jump, and its amplitudes cancel all Hamiltonian transitions into odd path vertices. Stationarity follows directly. Global attraction requires two further arguments.
 

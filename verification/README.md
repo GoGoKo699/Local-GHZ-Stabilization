@@ -1,5 +1,23 @@
 # Numerical verification
 
+## Fixed Hamiltonian with two endpoint resets
+
+Run the [spin and trajectory checks](check_boundary.py) and the [exact spectral certificate](certify_path.py) from the repository root.
+
+```bash
+python -m pip install -r verification/requirements.txt
+OPENBLAS_NUM_THREADS=1 python verification/check_boundary.py
+python verification/certify_path.py
+```
+
+The first script checks the [prescribed-state theorem](../science/boundary-mixing.md) at $`n=4,6,8`$ and $`\epsilon=1/8,1/11,10^{-4}`$. It assembles the physical operators independently of the path, checks the bond budget, local ranks, darkness, path invariance and geometric cleanup inequality, and compares the first-excitation loss with the endpoint expression. Sizes above eight use only the one-wall matrix to track the rate divided by the gap.
+
+At $`n=6`$ and $`a=1/5`$, expect ranks 2, 3, 3, 3, 2 and a total jump rate near 0.004156373549354. Starting from the first excitation gives distance 0.872716129228 after one inverse Hamiltonian gap. The [six-qubit calculation](../science/boundary-mixing.md#six-qubits) explains why three instantaneous rates differ.
+
+The second script uses SymPy 1.14.0 to build the path generator independently over the Gaussian rationals. Routh counts of 1 and 2, including the stationary root, place the full generator gap strictly between 0.00179070176669 and 0.00179070176670. The [quotient argument](../science/boundary-mixing.md#why-the-path-certifies-the-full-generator-gap) excludes any slower mode outside that path. These tests use Python 3.12.16 and the pinned dependencies. The arbitrary-size result rests on the proof.
+
+## Alternating target
+
 The verifier assembles the Hamiltonian and jumps from explicit local Kronecker
 products on the full qubit Hilbert space. It also assembles the monotone clock
 path independently. Agreement between these two constructions checks the site
@@ -21,7 +39,7 @@ python verification/check_construction.py --nmax 8 --alpha 0.2 --output verifica
 ```
 
 The dependencies used for the recorded run are Python 3.12.14, NumPy 2.3.5,
-and SciPy 1.17.0. The requirements file pins the two numerical packages.
+and SciPy 1.17.0. The requirements file also includes SymPy for the separate boundary certificate.
 The script exits with status zero when all checks pass and status one when
 any numerical check fails. An invalid parameter choice exits through the
 command-line parser.
@@ -98,7 +116,7 @@ it is not the analytical worst-input mixing bound.
 
 In the recorded run, the largest structural residual among the dark-state
 and clock-intertwining checks was below $`4\times10^{-17}`$. All three full
-$`N=4`$ sample inputs reached half trace distance below $`2.74\times10^{-4}`$
+$`N=4`$ sample inputs reached trace distance below $`2.74\times10^{-4}`$
 at the final sampled time. These are finite examples. The sampled trajectories
 alone do not certify convergence for every input, and a finite spectral gap
 alone does not establish the stated arbitrary-size mixing theorem.
@@ -107,7 +125,7 @@ alone does not establish the stated arbitrary-size mixing theorem.
 
 `--nmax` selects all even sizes from 4 through its value. The allowed values
 are 4, 6, 8, and 10, with default 8. The cap keeps the full operator eigenvalue
-calculations modest. Full Liouvillian diagonalization remains restricted to
+calculations modest. In the alternating model full Liouvillian diagonalization remains restricted to
 $`N=4`$, regardless of this setting.
 
 `--alpha` fixes the endpoint amplitude across sizes; its default is 0.2.

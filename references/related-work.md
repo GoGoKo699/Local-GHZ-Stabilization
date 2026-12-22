@@ -41,9 +41,15 @@ Johnson, Ticozzi, and Viola [JTV16] give an earlier approximate-GHZ example with
 
 For the first comparison, see Eqs. (2)–(5) of [arXiv:1501.06611v2](https://arxiv.org/html/1501.06611v2). For the second, see the noninjective-state discussion in Section V of the [accepted manuscript](https://link.aps.org/accepted/10.1103/PhysRevA.104.032418).
 
+## Preparation of a prescribed ground state
+
+The [second model](../science/boundary-mixing.md) fixes the Hamiltonian and puts amplitude on every wall position. [GHZ Ground-State Gap](https://github.com/GoGoKo699/GHZ-Ground-State-Gap/blob/2d0f851f39ffe9ab9af2a97c3dd382f47e1983c0/science/ground-path.md) determines the full spectrum and shows why this exact profile limits the normalized gap even with arbitrary two-site interactions. The local support argument of Ticozzi and Viola now restricts the action of the jumps on the wall path to its two ends.
+
+Cubic relaxation under boundary dissipation has precedents. [Žnidarič (2015)](https://doi.org/10.1103/PhysRevE.92.042143) reports inverse-cubic gap scaling in integrable chains. [Zhan et al., Theorem 1](https://arxiv.org/pdf/2503.15827) relate trace mixing for quasi-free dynamics to a non-Hermitian single-particle problem. The present optimization includes arbitrary admissible pair jumps that can create additional walls. The [lower bound](../science/boundary-mixing.md#from-a-small-rate-to-a-long-time) controls these jumps through the two defects of the first excitation. For the [upper bound](../science/boundary-contraction.md), the Fourier cutoff follows the resolvent method in [Wei, Section 2](https://arxiv.org/pdf/1811.11904). The path recurrence, reset recycling and full spin cleanup give a uniform worst-input guarantee, including when the stationary infidelity decreases with chain length.
+
 ## Scope of the comparison
 
-The contribution is the combination of propagation on data qubits, pair-local Hamiltonian selection, an endpoint-dominated pure state, and polynomial global convergence. The [cleanup proof](../science/cleanup.md) uses the inherited unary cleanup operator. The results concern an ideal generator, without establishing optimal rates, a fixed-noise threshold, a reservoir implementation, or odd-chain preparation. The cited versions bound the comparison; no exhaustive priority claim is made.
+For the alternating construction the contribution is the combination of propagation on data qubits, pair-local Hamiltonian selection, an endpoint-dominated pure state, and polynomial global convergence. The [cleanup proof](../science/cleanup.md) uses the inherited unary cleanup operator. Optimality applies only to the second model with its fixed Hamiltonian, dark jumps and per-bond strength bound. Both models assume ideal generators. Fixed-noise thresholds, reservoir implementation and odd-chain preparation are outside these results. The cited versions bound the comparison; no exhaustive priority claim is made.
 
 ## Bibliographic keys
 
