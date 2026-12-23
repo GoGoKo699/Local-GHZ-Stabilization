@@ -2,7 +2,7 @@
 
 An open chain of qubits is driven continuously by a fixed Hamiltonian and fixed dissipative channels. The goal is a coherent superposition of all zeros and all ones, reached from any initial density operator. Two choices of the target amplitudes give different ways to prepare a pure stationary state close to GHZ.
 
-Rivas and Huelga provide the open-system framework for expressing this task. A four-qubit example shows how an alternating pattern allows loss throughout the chain. A [six-qubit example](#six-qubits-and-two-endpoint-resets) shows why a ground state with nonzero amplitudes at every wall position forces loss to the ends. The [30-milestone map](MILESTONES.md) organizes the conceptual route. The [scientific account](../science/README.md) contains the complete proofs.
+Rivas and Huelga provide the open-system framework for expressing this task. A four-qubit example shows how an alternating pattern allows loss throughout the chain. A [six-qubit example](#six-qubits-and-two-endpoint-resets) shows why a ground state with nonzero amplitudes at every wall position forces loss by dark pair jumps to the ends. A [three-site probe](#three-sites-can-detect-a-difference) shows why range matters. The [30-milestone map](MILESTONES.md) organizes the conceptual route. The [scientific account](../science/README.md) contains the complete proofs.
 
 ## Selected source and reading route
 
@@ -351,6 +351,12 @@ The [construction proof](../science/boundary-contraction.md#a-uniform-frequency-
 In the [full-space estimate](../science/boundary-contraction.md#reverse-walls), a reverse wall carries half as much weight each time it moves one bond to the right. Cleanup reduces this weighted count faster than coherent motion can increase it. Trace-distance contraction from Theorem 4.4 joins cleanup to path convergence. These bounds require no physical projection or measurement.
 
 For the fixed Hamiltonian on even $`n\ge4`$, optimize over time-independent adjacent-pair jumps annihilating the target, with squared operator norms summing to at most six per bond and no auxiliary sites. In the range $`0\lt\epsilon\le1/8`$, $`0\lt\delta\le1/4`$, the [optimal mixing time](../science/boundary-mixing.md#theorem) has order $`(n^3/\epsilon)\log(1/\delta)`$. At fixed accuracy this costs an extra factor of order $`n`$ over the inverse Hamiltonian gap. The alternating model above has a different Hamiltonian and target. Its time estimate remains a sufficient bound.
+
+## Three sites can detect a difference
+
+Return to the six-spin state. Keep sites 2 through 4 and group the path labels by the remaining bits on sites 1, 5 and 6. Labels 1 through 4 all leave 100 outside. The local target in that group is proportional to the sum of 000, 100, 110 and 111. Every other group contributes just 000 or 111 locally. Thus a jump with input bra $`(\langle100|-\langle110|)/\sqrt2`$ kills the target yet detects an interior error. Sending the result to 010 creates a reverse wall.
+
+In the language of Rivas and Huelga §5.2, Eqs. (46) and (49)–(50), the destination enters recycling while the squared input amplitude sets the loss. The [interval argument](../science/interval-jumps.md#what-one-interval-sees) bounds that loss on the first excitation. For $`R=3`$, $`n=6`$ and $`\epsilon=1/11`$ the time bound is $`100/9`$ at unit jump strength per site. Try replacing the output ket. The bound survives because it only uses the positive contribution of the no-jump term. Replacing the Hamiltonian by the [signed path](https://github.com/GoGoKo699/GHZ-Ground-State-Gap/blob/main/science/signed-path.md) changes the eigenvector condition in that step.
 
 ## Continue through the scientific account
 

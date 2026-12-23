@@ -16,6 +16,16 @@ At $`n=6`$ and $`a=1/5`$, expect ranks 2, 3, 3, 3, 2 and a total jump rate near 
 
 The second script uses SymPy 1.14.0 to build the path generator independently over the Gaussian rationals. Routh counts of 1 and 2, including the stationary root, place the full generator gap strictly between 0.00179070176669 and 0.00179070176670. The [quotient argument](../science/boundary-mixing.md#why-the-path-certifies-the-full-generator-gap) excludes any slower mode outside that path. These tests use Python 3.12.16 and the pinned dependencies. The arbitrary-size result rests on the proof.
 
+## Interval jumps
+
+Run the [interval check](check_intervals.py) with the same dependencies.
+
+```bash
+OPENBLAS_NUM_THREADS=1 python verification/check_intervals.py
+```
+
+For every proper interval of chains of length 2, 4, 6 and 8 at each of $`\epsilon=1/8,1/11,10^{-4}`$, reshape the full target into local and exterior indices. The projector onto the complement of its local support dominates the effect of every dark jump of norm at most one on that window. The script tests the [interval inequality](../science/interval-jumps.md#what-one-interval-sees) on the full path via a matrix eigenvalue bound. It also checks the first excitation energy, the difference between interior pairs and triples, and the off-path output of the six-site probe. Expect 198 interval tests and the six-site example to pass. The analytical proof covers all chain lengths in the theorem.
+
 ## Alternating target
 
 The verifier assembles the Hamiltonian and jumps from explicit local Kronecker

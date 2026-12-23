@@ -16,7 +16,18 @@ For [that fixed Hamiltonian](science/boundary-mixing.md), optimize over time-ind
 \Theta\!\left(\frac{n^3}{\epsilon}\log\frac1\delta\right).}
 ```
 
-At fixed accuracy this costs a factor of $`n`$ over the inverse gap. The [local supports](science/boundary-mixing.md#local-supports) force all interior jumps to vanish on the path. Only the two ends can detect the first excitation. [Two endpoint resets and cleanup](science/boundary-contraction.md) attain the bound. The [six-qubit example](science/boundary-mixing.md#six-qubits) distinguishes the Hamiltonian gap, jump rate and dissipative gap.
+At fixed accuracy this costs a factor of $`n`$ over the inverse gap. The [local supports](science/boundary-mixing.md#local-supports) force all dark interior pair jumps to vanish on the path. Only the two ends can detect the first excitation. [Two endpoint resets and cleanup](science/boundary-contraction.md) attain the bound. The [six-qubit example](science/boundary-mixing.md#six-qubits) distinguishes the Hamiltonian gap, jump rate and dissipative gap.
+
+## Can wider jumps close the gap?
+
+For the same state and positive path Hamiltonian, [jumps on intervals](science/interval-jumps.md) of length at most $`R\lt n`$ can detect interior differences starting at three sites. Yet if each jump annihilates the target and the sum of squared jump norms at each site is at most one, then
+
+```math
+t_{\mathrm{mix}}(1/4)\ge
+\frac{n(n-1)(1-\epsilon)}{3R^2\epsilon}.
+```
+
+At fixed range this rules out the faster time achievable by changing the Hamiltonian. [GHZ Ground-State Gap](https://github.com/GoGoKo699/GHZ-Ground-State-Gap/blob/main/science/signed-path.md) explains how alternating signs change propagation while retaining the same target. [GHZ Stabilization Speed Limit](https://github.com/GoGoKo699/GHZ-Stabilization-Speed-Limit/blob/main/science/positive-wall.md) gives the four-site recycling and cleanup construction, attaining $`O(n/\sqrt\epsilon)`$ from every input. The optimal time with redesigned pair controls remains open.
 
 ## Preparation with alternating amplitudes
 
@@ -48,6 +59,7 @@ Here trace distance means one half of the trace norm. At that time the GHZ fidel
 | Goal | Route |
 |---|---|
 | Compare the two targets | [Lower bound for every dark pair jump](science/boundary-mixing.md) and [matching construction](science/boundary-contraction.md) |
+| Separate jump range from Hamiltonian design | [Fixed-Hamiltonian interval bound](science/interval-jumps.md) and [finite checks](verification/README.md#interval-jumps) |
 | Understand the alternating model | [Scientific overview](science/README.md) and [explicit model](science/model.md) |
 | Check the alternating construction | [Full-space cleanup](science/cleanup.md), then [path convergence](science/convergence.md) |
 | Assess physical assumptions | [Accuracy, resources and perturbations](science/resources.md) |
@@ -62,7 +74,7 @@ Use the [source-to-project bridge](learning/RIVAS_HUELGA_BRIDGE.md) to connect d
 
 ## Scope
 
-The theorem concerns even chains and a specified Markovian generator whose controls act on at most two neighboring qubits. Preparation is unconditional and time independent. The reservoir model is assumed; a microscopic implementation must supply the corresponding dissipation and coherent controls. The alternating construction has a conservative mixing estimate. The optimality theorem concerns only the prescribed ground state with the specified generator constraints. The perturbation guarantee requires errors that decrease with system size and does not establish protection at a fixed nonzero local noise rate.
+The two explicit constructions here act on at most two neighboring qubits. The interval lower bound allows wider jumps and only constrains the Hamiltonian on the path and its invariance. Preparation is unconditional and time independent. The reservoir model is assumed; a microscopic implementation must supply the corresponding dissipation and coherent controls. The alternating construction has a conservative mixing estimate. The optimality theorem concerns only the prescribed ground state with the specified generator constraints. The perturbation guarantee requires errors that decrease with system size and does not establish protection at a fixed nonzero local noise rate.
 
 ## Purpose and contact
 

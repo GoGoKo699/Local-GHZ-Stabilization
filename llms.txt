@@ -7,6 +7,9 @@ This repository gives an explicit time-independent nearest-neighbor two-body Lin
 - science/boundary-mixing.md gives the optimal worst-input mixing time Θ((n³/ε) log(1/δ)) for the fixed chain with all wall amplitudes nonzero, the lower bound for all allowed pair jumps, and the six-site numerical and algebraic example.
 - science/boundary-contraction.md proves attainment using two boundary resets, a uniform frequency bound and reverse-wall cleanup.
 - https://github.com/GoGoKo699/GHZ-Ground-State-Gap/blob/2d0f851f39ffe9ab9af2a97c3dd382f47e1983c0/science/ground-path.md gives the full spectrum and the static optimum with the data marginal prescribed.
+- science/interval-jumps.md proves t_mix(1/4) ≥ n(n−1)(1−ε)/(3R²ε) for individually dark interval jumps of range R below n, with unit per-site jump budget and a scaled, shifted positive path Laplacian. See verification/check_intervals.py.
+- Signed propagation: https://github.com/GoGoKo699/GHZ-Ground-State-Gap/blob/main/science/signed-path.md
+- Four-site returns and arbitrary-input mixing for the same state: https://github.com/GoGoKo699/GHZ-Stabilization-Speed-Limit/blob/main/science/positive-wall.md
 - verification/check_boundary.py and verification/certify_path.py test the chain and certify the six-site generator gap.
 
 ## Alternating target and general reading routes
@@ -29,4 +32,4 @@ The single educational anchor is Ángel Rivas and Susana F. Huelga, Open Quantum
 
 ## Scientific distinctions
 
-The system is the N physical data qubits, with no retained auxiliary controller; engineered Markovian reservoirs are assumed. Every Hamiltonian term and jump has one-site or nearest-neighbor two-site support. The main theorem is for even N at least four. Epsilon specifies stationary GHZ infidelity; delta specifies half trace distance to the actual stationary state. Bounded local strengths allow an extensive total budget. Finite-size calculations support the algebra, while the analytical proof establishes arbitrary-size convergence. Only the prescribed ground-state construction has an optimal-time theorem, under the stated per-bond budget and darkness constraint. Neither construction establishes a fixed-noise threshold or a microscopic hardware realization.
+The system is the N physical data qubits, with no retained auxiliary controller; engineered Markovian reservoirs are assumed. Both constructions in this repository use one-site or nearest-neighbor two-site terms. The interval converse permits longer jumps. The main theorem is for even N at least four. Epsilon specifies stationary GHZ infidelity; delta specifies half trace distance to the actual stationary state. Bounded local strengths allow an extensive total budget. Finite-size calculations support the algebra, while the analytical proof establishes arbitrary-size convergence. Only the prescribed ground-state construction has an optimal-time theorem, under the stated per-bond budget and darkness constraint. Neither construction establishes a fixed-noise threshold or a microscopic hardware realization.

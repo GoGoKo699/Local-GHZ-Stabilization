@@ -8,6 +8,10 @@ In the [prescribed ground state](boundary-mixing.md) every wall position has non
 
 [GHZ Ground-State Gap](https://github.com/GoGoKo699/GHZ-Ground-State-Gap/blob/2d0f851f39ffe9ab9af2a97c3dd382f47e1983c0/science/ground-path.md) gives the full many-wall spectrum and optimizes the gap fraction with this data state held fixed. Here the Hamiltonian stays fixed and the jumps vary.
 
+## Beyond neighboring pairs
+
+The [interval theorem](interval-jumps.md) allows dark jumps on any fixed number of consecutive sites. Grouping wall positions by their exterior strings bounds every local response by a sum of squared differences. This forces time at least of order $`n^2/\epsilon`$ when the Hamiltonian preserves the path and acts there as a scaled, shifted positive Laplacian. The [signed path](https://github.com/GoGoKo699/GHZ-Ground-State-Gap/blob/main/science/signed-path.md) changes the eigenvectors, allowing a [four-site reservoir](https://github.com/GoGoKo699/GHZ-Stabilization-Speed-Limit/blob/main/science/positive-wall.md) to reach the same prescribed amplitudes in time $`O(n/\sqrt\epsilon)`$ at trace tolerance $`1/4`$.
+
 ## Alternating support along the path
 
 An open chain of qubits can carry both a target GHZ superposition and the intermediate configurations needed to prepare it. The construction studied here uses a coherent path through monotone domain-wall states, with weak endpoint couplings and loss on alternating intermediate states. Two-qubit cleanup jumps remove configurations outside this path. Every control term is time independent and acts on at most two neighboring qubits.

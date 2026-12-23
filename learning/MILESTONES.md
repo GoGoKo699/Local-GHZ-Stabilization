@@ -1,6 +1,6 @@
 # Thirty milestones for local GHZ stabilization
 
-Local controls create a coherent domain-wall path. Which jumps can use it depends on which wall positions appear in the target. An alternating pattern permits loss along the chain. A ground state with nonzero amplitude at every position leaves only the end bonds available for loss on the path.
+Local controls create a coherent domain-wall path. Which jumps can use it depends on which wall positions appear in the target. An alternating pattern permits loss along the chain. A ground state with nonzero amplitude at every position leaves only the end bonds available for loss on the path when jumps act on adjacent pairs.
 
 There are **12 background/preliminary milestones** and **18 narrative/innovation milestones**. The background moves from individual states and operators to channels, stability, error measures, and the complete preparation task. The longer narrative first develops the alternating construction, including its proof for every input and the cost of control errors. The last three milestones use that framework to explain a sharp mixing bound for a second target, then compare what each guarantee establishes.
 
@@ -395,7 +395,7 @@ The single educational anchor is Ángel Rivas and Susana F. Huelga, *Open Quantu
 
 ### M28
 
-**A ground state that forces loss to the ends**
+**A ground state that forces pair loss to the ends**
 
 **Central question.** Why does populating every wall position limit all adjacent-pair jumps that annihilate the target?
 
@@ -423,16 +423,16 @@ The single educational anchor is Ángel Rivas and Susana F. Huelga, *Open Quantu
 
 ### M30
 
-**Two preparation guarantees and their scope**
+**How jump range and Hamiltonian design change the guarantee**
 
 **Central question.** When can the inverse energy gap underestimate the best achievable preparation time?
 
-**Understanding target.** Contrast the sufficient bound for the alternating model with the optimal worst-input time of order $`(n^3/\epsilon)\log(1/\delta)`$ for the prescribed ground state at $`0\lt\delta\le1/4`$. The latter fixes the Hamiltonian, admits only time-independent adjacent-pair jumps annihilating the target and limits their squared norms to six in total per bond. Both use physical qubits without auxiliary sites.
+**Understanding target.** Contrast the sufficient bound for the alternating model with the optimal worst-input time of order $`(n^3/\epsilon)\log(1/\delta)`$ for the prescribed ground state at $`0\lt\delta\le1/4`$. The latter fixes the Hamiltonian, admits only time-independent adjacent-pair jumps annihilating the target and limits their squared norms to six in total per bond. Both use physical qubits without auxiliary sites. For a wider interval group wall positions by their exterior strings. Derive the $`R^2`$ cost of telescoping and explain why a fixed range still gives a quadratic lower bound in length at fixed infidelity.
 
 **Dependencies and story role.** [M07](#m07), [M12](#m12), [M25](#m25)–[M29](#m29). Integrate the proof, resource conventions and finite checks for both targets.
 
-**Conceptual connection.** At fixed accuracy the second model costs a factor of order $`n`$ over the inverse Hamiltonian gap. Explain how the optimal dissipative gap differs from that energy gap, why the convergence estimate still needs its own proof, and which restrictions prevent extending the optimum to all GHZ preparation schemes.
+**Conceptual connection.** At fixed accuracy the second model costs a factor of order $`n`$ over the inverse Hamiltonian gap. Explain how the optimal dissipative gap differs from that energy gap, why the convergence estimate still needs its own proof, and which step in the interval argument fails when alternating Hamiltonian signs change the excitation eigenvectors.
 
-**Sources.** [RH §§5.2 and 5.4][RH] · [Scientific overview](../science/README.md) · [Dissipative gap](../science/boundary-mixing.md#the-dissipative-gap) · [Finite checks](../verification/README.md) · [Related work](../references/related-work.md)
+**Sources.** [RH §§5.2 and 5.4][RH] · [Scientific overview](../science/README.md) · [Dissipative gap](../science/boundary-mixing.md#the-dissipative-gap) · [Interval proof](../science/interval-jumps.md) · [Three-site example](RIVAS_HUELGA_BRIDGE.md#three-sites-can-detect-a-difference) · [Finite checks](../verification/README.md) · [Related work](../references/related-work.md)
 
 [RH]: https://arxiv.org/html/1104.5242v2
