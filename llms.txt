@@ -8,8 +8,8 @@ This repository gives an explicit time-independent nearest-neighbor two-body Lin
 - science/boundary-contraction.md proves attainment using two boundary resets, a uniform frequency bound and reverse-wall cleanup.
 - https://github.com/GoGoKo699/GHZ-Ground-State-Gap/blob/2d0f851f39ffe9ab9af2a97c3dd382f47e1983c0/science/ground-path.md gives the full spectrum and the static optimum with the data marginal prescribed.
 - science/interval-jumps.md proves t_mix(1/4) ≥ n(n−1)(1−ε)/(3R²ε) for individually dark interval jumps of range R below n, with unit per-site jump budget and a scaled, shifted positive path Laplacian. See verification/check_intervals.py.
-- Signed propagation: https://github.com/GoGoKo699/GHZ-Ground-State-Gap/blob/main/science/signed-path.md
-- Four-site returns and arbitrary-input mixing for the same state: https://github.com/GoGoKo699/GHZ-Stabilization-Speed-Limit/blob/main/science/positive-wall.md
+- Signed propagation: https://github.com/GoGoKo699/GHZ-Ground-State-Gap/blob/79291654c1efd84b4df68f71728680da3f53ac6b/science/signed-path.md
+- Four-site returns and arbitrary-input mixing for the same state: https://github.com/GoGoKo699/GHZ-Stabilization-Speed-Limit/blob/f1cfd6f5e287b019da57ef9d68f638bec7415a52/science/positive-wall.md
 - verification/check_boundary.py and verification/certify_path.py test the chain and certify the six-site generator gap.
 
 ## Alternating target and general reading routes

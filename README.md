@@ -27,7 +27,7 @@ t_{\mathrm{mix}}(1/4)\ge
 \frac{n(n-1)(1-\epsilon)}{3R^2\epsilon}.
 ```
 
-At fixed range this rules out the faster time achievable by changing the Hamiltonian. [GHZ Ground-State Gap](https://github.com/GoGoKo699/GHZ-Ground-State-Gap/blob/main/science/signed-path.md) explains how alternating signs change propagation while retaining the same target. [GHZ Stabilization Speed Limit](https://github.com/GoGoKo699/GHZ-Stabilization-Speed-Limit/blob/main/science/positive-wall.md) gives the four-site recycling and cleanup construction, attaining $`O(n/\sqrt\epsilon)`$ from every input. The optimal time with redesigned pair controls remains open.
+At fixed range this rules out the faster time achievable by changing the Hamiltonian. [GHZ Ground-State Gap](https://github.com/GoGoKo699/GHZ-Ground-State-Gap/blob/79291654c1efd84b4df68f71728680da3f53ac6b/science/signed-path.md) explains how alternating signs change propagation while retaining the same target. [GHZ Stabilization Speed Limit](https://github.com/GoGoKo699/GHZ-Stabilization-Speed-Limit/blob/f1cfd6f5e287b019da57ef9d68f638bec7415a52/science/positive-wall.md) gives the four-site recycling and cleanup construction, attaining $`O(n/\sqrt\epsilon)`$ from every input. The optimal time with redesigned pair controls remains open.
 
 ## Preparation with alternating amplitudes
 
