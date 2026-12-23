@@ -1,6 +1,6 @@
 # Optimal mixing with a near-GHZ ground state
 
-How long does a reservoir need to prepare a prescribed ground state? On this chain, the fastest allowed dynamics take a factor of $`n`$ longer at fixed accuracy than the inverse Hamiltonian gap. The reason lies in the support of the target. Giving every wall position a nonzero amplitude closes the interior loss channels used by the [alternating construction](model.md). Only the two ends can remove the first excitation, and the excitation has small amplitude in precisely the directions those ends can detect.
+How long does a reservoir need to prepare a prescribed ground state? On this chain, the fastest allowed dynamics take a factor of $`n`$ longer at fixed accuracy than the inverse Hamiltonian gap. The reason lies in the support of the target. Giving every wall position a nonzero amplitude closes the interior loss channels used by the [alternating construction](model.md). With dark pair jumps, only the two ends can remove the first excitation, and the excitation has small amplitude in precisely the directions those ends can detect.
 
 ## Theorem
 
@@ -13,6 +13,8 @@ Fix an even open chain of $`n\ge4`$ qubits, $`0\lt\epsilon\le1/8`$ and the Hamil
 ```
 
 All constants are uniform. The [endpoint resets and cleanup](boundary-contraction.md) attain the upper bound from every initial density operator. The converse below allows jumps whose outputs leave the wall path. The fixed Hamiltonian and the individual darkness condition are essential to the scope of the optimization.
+
+The [interval bound](interval-jumps.md) explains what remains of this obstruction when longer jumps can also act in the interior.
 
 ## Target and dynamics
 
