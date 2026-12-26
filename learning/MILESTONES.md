@@ -431,8 +431,8 @@ The single educational anchor is Ángel Rivas and Susana F. Huelga, *Open Quantu
 
 **Dependencies and story role.** [M07](#m07), [M12](#m12), [M25](#m25)–[M29](#m29). Integrate the proof, resource conventions and finite checks for both targets.
 
-**Conceptual connection.** At fixed accuracy the second model costs a factor of order $`n`$ over the inverse Hamiltonian gap. Explain how the optimal dissipative gap differs from that energy gap, why the convergence estimate still needs its own proof, and which step in the interval argument fails when alternating Hamiltonian signs change the excitation eigenvectors.
+**Conceptual connection.** At fixed accuracy the second model costs a factor of order $`n`$ over the inverse Hamiltonian gap. For the centered problem, track the coherence in stationary balance and bound the first-excitation population relative to the actual mixed output. Explain how the optimal dissipative gap differs from that energy gap, why the convergence estimate still needs its own proof, and which step in the interval argument fails when alternating Hamiltonian signs change the excitation eigenvectors.
 
-**Sources.** [RH §§5.2 and 5.4][RH] · [Scientific overview](../science/README.md) · [Dissipative gap](../science/boundary-mixing.md#the-dissipative-gap) · [Interval proof](../science/interval-jumps.md) · [Three-site example](RIVAS_HUELGA_BRIDGE.md#three-sites-can-detect-a-difference) · [Finite checks](../verification/README.md) · [Related work](../references/related-work.md)
+**Sources.** [RH §§5.2 and 5.4][RH] · [Scientific overview](../science/README.md) · [Dissipative gap](../science/boundary-mixing.md#the-dissipative-gap) · [Small stationary error](../science/robust-mixing.md) · [Interval proof](../science/interval-jumps.md) · [Three-site example](RIVAS_HUELGA_BRIDGE.md#three-sites-can-detect-a-difference) · [Finite checks](../verification/README.md) · [Related work](../references/related-work.md)
 
 [RH]: https://arxiv.org/html/1104.5242v2

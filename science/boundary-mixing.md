@@ -12,7 +12,7 @@ Fix an even open chain of $`n\ge4`$ qubits, $`0\lt\epsilon\le1/8`$ and the Hamil
 =\Theta\!\left(\frac{n^3}{\epsilon}\log\frac1\delta\right).
 ```
 
-All constants are uniform. The [endpoint resets and cleanup](boundary-contraction.md) attain the upper bound from every initial density operator. The converse below allows jumps whose outputs leave the wall path. The fixed Hamiltonian and the individual darkness condition are essential to the scope of the optimization.
+All constants are uniform. The [endpoint resets and cleanup](boundary-contraction.md) attain the upper bound from every initial density operator. The converse below allows jumps whose outputs leave the wall path. This optimization fixes the Hamiltonian and imposes individual darkness. At trace tolerance 1/4, [the cubic order survives small stationary error](robust-mixing.md) even when individual jumps act on the target.
 
 The [interval bound](interval-jumps.md) explains what remains of this obstruction when longer jumps can also act in the interior.
 

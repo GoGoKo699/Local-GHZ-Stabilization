@@ -11,6 +11,7 @@ The educational anchor is Ángel Rivas and Susana F. Huelga, *Open Quantum Syste
 | See the alternating target in a small system | Read the [four-qubit example](RIVAS_HUELGA_BRIDGE.md#a-complete-four-qubit-example), including its exact stationary state and preparation bound. |
 | Understand why changing the target changes the time | Compare the [six-qubit chain](RIVAS_HUELGA_BRIDGE.md#six-qubits-and-two-endpoint-resets) with the four-qubit example. |
 | Check optimality for the prescribed ground state | Read the [limit for all admissible jumps](../science/boundary-mixing.md) and the [matching construction](../science/boundary-contraction.md). |
+| Allow a mixed stationary state | Check the [coherence term](RIVAS_HUELGA_BRIDGE.md#when-the-wall-is-only-approximately-stationary) and [transfer to the first excitation](../science/robust-mixing.md#transfer-to-the-first-excitation). |
 | Understand the effect of jump range | Work through [one three-site probe](RIVAS_HUELGA_BRIDGE.md#three-sites-can-detect-a-difference) and [the interval bound](../science/interval-jumps.md). |
 | Connect open-system foundations to the construction | Follow the [Rivas–Huelga bridge](RIVAS_HUELGA_BRIDGE.md), which maps notation and identifies the proof ingredients supplied by this project. |
 | Follow the conceptual dependencies | Use the [30-milestone map](MILESTONES.md), from local prerequisites to the global preparation guarantee and its scope. |

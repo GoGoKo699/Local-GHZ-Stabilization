@@ -16,6 +16,10 @@ At $`n=6`$ and $`a=1/5`$, expect ranks 2, 3, 3, 3, 2 and a total jump rate near 
 
 The second script uses SymPy 1.14.0 to build the path generator independently over the Gaussian rationals. Routh counts of 1 and 2, including the stationary root, place the full generator gap strictly between 0.00179070176669 and 0.00179070176670. The [quotient argument](../science/boundary-mixing.md#why-the-path-certifies-the-full-generator-gap) excludes any slower mode outside that path. These tests use Python 3.12.16 and the pinned dependencies. The arbitrary-size result rests on the proof.
 
+## Centered jumps and stationary error
+
+Run `OPENBLAS_NUM_THREADS=1 python3 verification/check_robust.py` for the [positive-wall example at designed GHZ infidelity 1/8](../science/robust-mixing.md#start-with-six-spins). The physical Hamiltonian has gap 0.0184515817283. A small centered perturbation of the left reset gives stationary infidelity about 0.000479075438. The test checks the full stationary residual, marginal inequalities, path spectrum, cleanup drift, jump rates and no-jump survival. It also verifies that omitting or reversing the coherence term fails by more than 0.0000001. These numerical tests concern two six-spin generators. The proof covers arbitrary allowed jumps and chain lengths.
+
 ## Interval jumps
 
 Run the [interval check](check_intervals.py) with the same dependencies.
