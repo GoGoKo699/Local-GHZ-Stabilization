@@ -352,6 +352,12 @@ In the [full-space estimate](../science/boundary-contraction.md#reverse-walls), 
 
 For the fixed Hamiltonian on even $`n\ge4`$, optimize over time-independent adjacent-pair jumps annihilating the target, with squared operator norms summing to at most six per bond and no auxiliary sites. In the range $`0\lt\epsilon\le1/8`$, $`0\lt\delta\le1/4`$, the [optimal mixing time](../science/boundary-mixing.md#theorem) has order $`(n^3/\epsilon)\log(1/\delta)`$. At fixed accuracy this costs an extra factor of order $`n`$ over the inverse Hamiltonian gap. The alternating model above has a different Hamiltonian and target. Its time estimate remains a sufficient bound.
 
+## When the wall is only approximately stationary
+
+Use §5.2, Eq. (46) of Rivas and Huelga and take the diagonal entry in a Hamiltonian eigenvector. With centered jumps the recycling part can only return population from its orthogonal complement. The anticommutator also sees an off-diagonal block of the stationary state. In the [six-spin table](../science/robust-mixing.md#start-with-six-spins) subtracting a negative coherence accounts for the excess of weighted loss over gain.
+
+Next use the Schmidt decomposition of §4.1. On an interior bond the target weight on the wall is small, of order $`1/n`$. The first excitation also has only order $`1/n`$ probability there. Compare the two using weighted Cauchy–Schwarz. At an end the unmatched amplitude is a discrete derivative determined by the gap. This yields the [total rate estimate](../science/robust-mixing.md#transfer-to-the-first-excitation). To obtain a time, test the surviving excitation against the actual stationary state. The distinctions in §5.4 between stationarity and relaxation are essential here.
+
 ## Three sites can detect a difference
 
 Return to the six-spin state. Keep sites 2 through 4 and group the path labels by the remaining bits on sites 1, 5 and 6. Labels 1 through 4 all leave 100 outside. The local target in that group is proportional to the sum of 000, 100, 110 and 111. Every other group contributes just 000 or 111 locally. Thus a jump with input bra $`(\langle100|-\langle110|)/\sqrt2`$ kills the target yet detects an interior error. Sending the result to 010 creates a reverse wall.

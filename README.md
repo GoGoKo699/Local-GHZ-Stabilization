@@ -18,6 +18,12 @@ For [that fixed Hamiltonian](science/boundary-mixing.md), optimize over time-ind
 
 At fixed accuracy this costs a factor of $`n`$ over the inverse gap. The [local supports](science/boundary-mixing.md#local-supports) force all dark interior pair jumps to vanish on the path. Only the two ends can detect the first excitation. [Two endpoint resets and cleanup](science/boundary-contraction.md) attain the bound. The [six-qubit example](science/boundary-mixing.md#six-qubits) distinguishes the Hamiltonian gap, jump rate and dissipative gap.
 
+## Does a small stationary error permit quadratic mixing?
+
+**No.** At $`\epsilon=1/8`$ keep the same positive-wall Hamiltonian. Allow adjacent jumps with zero target expectation and the same budget of six per bond. Even if the unique attracting state $`\sigma`$ may be mixed, requiring $`1-\langle d|\sigma|d\rangle\le1/(8n^3)`$ leaves the [optimal mixing time](science/robust-mixing.md) at $`\Theta(n^3)`$ for trace distance $`1/4`$ to $`\sigma`$.
+
+[Dissipative Locality and Accuracy](https://github.com/GoGoKo699/Dissipative-Locality-Accuracy) bounds the total jump rate on the target using stationary population balance, including coherences. Here the first excitation inherits that small rate up to the boundary contribution. A [six-spin perturbation](science/robust-mixing.md#start-with-six-spins) illustrates why the coherence matters. The Hamiltonian stays fixed in the centered representation throughout.
+
 ## Can wider jumps close the gap?
 
 For the same state and positive path Hamiltonian, [jumps on intervals](science/interval-jumps.md) of length at most $`R\lt n`$ can detect interior differences starting at three sites. Yet if each jump annihilates the target and the sum of squared jump norms at each site is at most one, then

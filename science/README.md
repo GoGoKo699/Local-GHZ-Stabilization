@@ -8,6 +8,8 @@ In the [prescribed ground state](boundary-mixing.md) every wall position has non
 
 [GHZ Ground-State Gap](https://github.com/GoGoKo699/GHZ-Ground-State-Gap/blob/2d0f851f39ffe9ab9af2a97c3dd382f47e1983c0/science/ground-path.md) gives the full many-wall spectrum and optimizes the gap fraction with this data state held fixed. Here the Hamiltonian stays fixed and the jumps vary.
 
+For [small stationary error](robust-mixing.md) the jumps may act in the interior. Controlling the total rate on the target and comparing the first excitation bond by bond preserves cubic mixing at fixed accuracy. The [six-site test](robust-mixing.md#start-with-six-spins) uses designed GHZ infidelity 1/8.
+
 ## Beyond neighboring pairs
 
 The [interval theorem](interval-jumps.md) allows dark jumps on any fixed number of consecutive sites. Grouping wall positions by their exterior strings bounds every local response by a sum of squared differences. This forces time at least of order $`n^2/\epsilon`$ when the Hamiltonian preserves the path and acts there as a scaled, shifted positive Laplacian. The [signed path](https://github.com/GoGoKo699/GHZ-Ground-State-Gap/blob/79291654c1efd84b4df68f71728680da3f53ac6b/science/signed-path.md) changes the eigenvectors, allowing a [four-site reservoir](https://github.com/GoGoKo699/GHZ-Stabilization-Speed-Limit/blob/f1cfd6f5e287b019da57ef9d68f638bec7415a52/science/positive-wall.md) to reach the same prescribed amplitudes in time $`O(n/\sqrt\epsilon)`$ at trace tolerance $`1/4`$.
